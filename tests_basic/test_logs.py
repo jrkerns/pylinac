@@ -33,9 +33,9 @@ from tests_basic.utils import (
 TEST_DIR = "mlc_logs"
 ANONYMOUS_SOURCE_FOLDER = get_folder_from_cloud_repo(["mlc_logs", "_anonbase"])
 ANONYMOUS_DEST_FOLDER = get_folder_from_cloud_repo(["mlc_logs", "anonymous"])
-get_folder_from_cloud_repo(["mlc_logs", "dlogs", "Bay Area iX"])
-get_folder_from_cloud_repo(["mlc_logs", "dlogs", "Katy iX"])
-get_folder_from_cloud_repo(["mlc_logs", "tlogs", "Chicago"])
+# get_folder_from_cloud_repo(["mlc_logs", "dlogs", "Bay Area iX"])
+# get_folder_from_cloud_repo(["mlc_logs", "dlogs", "Katy iX"])
+# get_folder_from_cloud_repo(["mlc_logs", "tlogs", "Chicago"])
 
 
 class TestAnonymizeFunction(TestCase):
