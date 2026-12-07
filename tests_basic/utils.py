@@ -40,7 +40,8 @@ GCP_BUCKET_NAME = "pylinac_test_files"
 LOCAL_TEST_DIR = "test_files"
 
 # make the local test dir if it doesn't exist
-os.makedirs(osp.join(osp.dirname(__file__), LOCAL_TEST_DIR), exist_ok=True)
+LOCAL_TEST_DIR = osp.join(osp.dirname(__file__), LOCAL_TEST_DIR)
+os.makedirs(LOCAL_TEST_DIR, exist_ok=True)
 
 
 @contextlib.contextmanager
