@@ -36,15 +36,15 @@ from tests_basic.utils import (
 TEST_DIR_CT = ["ACR", "CT"]
 TEST_DIR_MR = ["ACR", "MRI"]
 
-get_folder_from_cloud_repo(TEST_DIR_CT)
-get_folder_from_cloud_repo(TEST_DIR_MR)
+# get_folder_from_cloud_repo(TEST_DIR_CT)
+# get_folder_from_cloud_repo(TEST_DIR_MR)
 
 
 class TestACRCT(TestCase, FromZipTesterMixin, InitTesterMixin):
     klass = ACRCT
     zip = [*TEST_DIR_CT, "Philips.zip"]
     init_file = [*TEST_DIR_CT, "Philips_CT"]
-    is_folder = True
+    is_folder = True0
 
     def test_load_from_list_of_paths(self):
         # shouldn't raise
