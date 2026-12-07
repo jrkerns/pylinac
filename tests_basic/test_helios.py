@@ -23,7 +23,7 @@ from tests_basic.utils import (
 
 TEST_DIR = ["Helios"]
 
-get_folder_from_cloud_repo(TEST_DIR)
+# get_folder_from_cloud_repo(TEST_DIR)
 
 
 class TestLoading(TestCase, FromZipTesterMixin, InitTesterMixin):
