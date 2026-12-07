@@ -2736,7 +2736,6 @@ class MultiProfileTriangle(MultiProfileTestMixin, TestCase):
 
 class CircleProfileTestMixin:
     klass = CircleProfile
-    image_file_location = get_file_from_cloud_test_repo(["Starshot", "Starshot-1.tif"])
     radius = 300
     peak_idxs = (0,)
     valley_idxs = (0,)
@@ -2745,6 +2744,7 @@ class CircleProfileTestMixin:
 
     @classmethod
     def setUpClass(cls):
+        cls.image_file_location = get_file_from_cloud_test_repo(["Starshot", "Starshot-1.tif"])
         img = image.load(cls.image_file_location)
         cls.profile = cls.klass(cls.center_point, cls.radius, img.array)
         cls.profile.filter(size=0.01, kind="gaussian")
