@@ -23,18 +23,21 @@ from pylinac.plan_generator.mlc import (
 )
 from tests_basic.utils import get_file_from_cloud_test_repo
 
-RT_PLAN_FILE = get_file_from_cloud_test_repo(["plan_generator", "Murray-plan.dcm"])
-RT_PLAN_DS = pydicom.dcmread(RT_PLAN_FILE)
-HALCYON_PLAN_FILE = get_file_from_cloud_test_repo(
-    ["plan_generator", "Halcyon Prox.dcm"]
-)
+RT_PLAN_FILE = ["plan_generator", "Murray-plan.dcm"]
+HALCYON_PLAN_FILE = ["plan_generator", "Halcyon Prox.dcm"]
+
 
 
 class TestPlanGenerator(TestCase):
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.rt_plan_file = get_file_from_cloud_test_repo(RT_PLAN_FILE)
+
     def test_from_rt_plan_file(self):
         # shouldn't raise; happy path
         TrueBeamPlanGenerator.from_rt_plan_file(
-            RT_PLAN_FILE, plan_label="label", plan_name="my name"
+            self.rt_plan_file, plan_label="label", plan_name="my name"
         )
 
     def test_from_not_rt_plan_file(self):
@@ -46,7 +49,7 @@ class TestPlanGenerator(TestCase):
 
     def test_to_file(self):
         pg = TrueBeamPlanGenerator.from_rt_plan_file(
-            RT_PLAN_FILE, plan_label="label", plan_name="my name"
+            self.rt_plan_file, plan_label="label", plan_name="my name"
         )
         pg.add_mlc_speed_beams()
         with tempfile.NamedTemporaryFile(delete=False) as t:
@@ -58,23 +61,23 @@ class TestPlanGenerator(TestCase):
 
     def test_from_rt_plan_dataset(self):
         # happy path using a dicom dataset
-        dataset = pydicom.dcmread(RT_PLAN_FILE)
+        dataset = pydicom.dcmread(self.rt_plan_file)
         TrueBeamPlanGenerator(dataset, plan_label="label", plan_name="my name")
 
     def test_no_patient_id(self):
-        ds = pydicom.dcmread(RT_PLAN_FILE)
+        ds = pydicom.dcmread(self.rt_plan_file)
         ds.pop("PatientID")
         with self.assertRaises(ValueError):
             TrueBeamPlanGenerator(ds, plan_label="label", plan_name="my name")
 
     def test_no_patient_name(self):
-        ds = pydicom.dcmread(RT_PLAN_FILE)
+        ds = pydicom.dcmread(self.rt_plan_file)
         ds.pop("PatientName")
         with self.assertRaises(ValueError):
             TrueBeamPlanGenerator(ds, plan_label="label", plan_name="my name")
 
     def test_pass_patient_name(self):
-        ds = pydicom.dcmread(RT_PLAN_FILE)
+        ds = pydicom.dcmread(self.rt_plan_file)
         pg = TrueBeamPlanGenerator(
             ds, plan_label="label", plan_name="my name", patient_name="Jimbo Jones"
         )
@@ -82,7 +85,7 @@ class TestPlanGenerator(TestCase):
         self.assertEqual(pg_dcm.PatientName, "Jimbo Jones")
 
     def test_pass_patient_id(self):
-        ds = pydicom.dcmread(RT_PLAN_FILE)
+        ds = pydicom.dcmread(self.rt_plan_file)
         pg = TrueBeamPlanGenerator(
             ds, plan_label="label", plan_name="my name", patient_id="12345"
         )
@@ -90,19 +93,19 @@ class TestPlanGenerator(TestCase):
         self.assertEqual(pg_dcm.PatientID, "12345")
 
     def test_no_tolerance_table(self):
-        ds = pydicom.dcmread(RT_PLAN_FILE)
+        ds = pydicom.dcmread(self.rt_plan_file)
         ds.pop("ToleranceTableSequence")
         with self.assertRaises(ValueError):
             TrueBeamPlanGenerator(ds, plan_label="label", plan_name="my name")
 
     def test_no_beam_sequence(self):
-        ds = pydicom.dcmread(RT_PLAN_FILE)
+        ds = pydicom.dcmread(self.rt_plan_file)
         ds.pop("BeamSequence")
         with self.assertRaises(ValueError):
             TrueBeamPlanGenerator(ds, plan_label="label", plan_name="my name")
 
     def test_no_mlc_data(self):
-        ds = pydicom.dcmread(RT_PLAN_FILE)
+        ds = pydicom.dcmread(self.rt_plan_file)
         # pop MLC part of the data; at this point it's just an open field
         ds.BeamSequence[0].BeamLimitingDeviceSequence.pop()
         with self.assertRaises(ValueError):
@@ -110,14 +113,14 @@ class TestPlanGenerator(TestCase):
 
     def test_machine_name(self):
         pg = TrueBeamPlanGenerator.from_rt_plan_file(
-            RT_PLAN_FILE, plan_label="label", plan_name="my name"
+            self.rt_plan_file, plan_label="label", plan_name="my name"
         )
         self.assertEqual(pg.machine_name, "TrueBeamSN5837")
 
     def test_machine_name_set_on_beam(self):
         """Beam machine name is set when added to the plan"""
         pg = TrueBeamPlanGenerator.from_rt_plan_file(
-            RT_PLAN_FILE, plan_label="label", plan_name="my name"
+            self.rt_plan_file, plan_label="label", plan_name="my name"
         )
         pg.add_beam(create_beam())
         dcm = pg.as_dicom()
@@ -125,23 +128,23 @@ class TestPlanGenerator(TestCase):
 
     def test_leaf_boundaries(self):
         pg = TrueBeamPlanGenerator.from_rt_plan_file(
-            RT_PLAN_FILE, plan_label="label", plan_name="my name"
+            self.rt_plan_file, plan_label="label", plan_name="my name"
         )
         self.assertEqual(len(pg._leaf_boundaries), 61)
         self.assertEqual(max(pg._leaf_boundaries), 200)
         self.assertEqual(min(pg._leaf_boundaries), -200)
 
     def test_instance_uid_changes(self):
-        dcm = pydicom.dcmread(RT_PLAN_FILE)
+        dcm = pydicom.dcmread(self.rt_plan_file)
         pg = TrueBeamPlanGenerator.from_rt_plan_file(
-            RT_PLAN_FILE, plan_label="label", plan_name="my name"
+            self.rt_plan_file, plan_label="label", plan_name="my name"
         )
         pg_dcm = pg.as_dicom()
         self.assertNotEqual(pg_dcm.SOPInstanceUID, dcm.SOPInstanceUID)
 
     def test_invert_array(self):
         pg = TrueBeamPlanGenerator.from_rt_plan_file(
-            RT_PLAN_FILE, plan_label="label", plan_name="my name"
+            self.rt_plan_file, plan_label="label", plan_name="my name"
         )
         pg.add_open_field_beam(x1=100, x2=200, y1=100, y2=200, mu=100)
         # test that non-inverted array is 0
@@ -156,7 +159,7 @@ class TestPlanGenerator(TestCase):
         self.assertAlmostEqual(float(inverted_array[0, 0]), 1000)
 
     def test_incorrect_machine_type(self):
-        plan_file = RT_PLAN_FILE
+        plan_file = self.rt_plan_file
         with self.assertRaises(ValueError):
             HalcyonPlanGenerator.from_rt_plan_file(
                 plan_file, plan_label="label", plan_name="my name"
@@ -260,11 +263,13 @@ class TestPlanGeneratorBeams(TestCase):
     """Test real workflow where beams are added"""
 
     def setUp(self) -> None:
+        self.rt_plan_file = get_file_from_cloud_test_repo(RT_PLAN_FILE)
         self.pg = TrueBeamPlanGenerator.from_rt_plan_file(
-            RT_PLAN_FILE,
+            self.rt_plan_file,
             plan_label="label",
             plan_name="my name",
         )
+        self.rt_plan_ds = pydicom.dcmread(self.rt_plan_file)
 
     def test_add_beam_low_level(self):
         self.pg.add_beam(create_beam(plan_dataset=self.pg.as_dicom()))
@@ -281,7 +286,7 @@ class TestPlanGeneratorBeams(TestCase):
             1,
         )
         nominal_boundaries = (
-            RT_PLAN_DS.BeamSequence[0]
+            self.rt_plan_ds.BeamSequence[0]
             .BeamLimitingDeviceSequence[-1]
             .LeafPositionBoundaries
         )
@@ -315,8 +320,9 @@ class TestPlanGeneratorBeams(TestCase):
 
 class TestPlanPrefabs(TestCase):
     def setUp(self) -> None:
+        self.rt_plan_file = get_file_from_cloud_test_repo(RT_PLAN_FILE)
         self.pg = TrueBeamPlanGenerator.from_rt_plan_file(
-            RT_PLAN_FILE,
+            self.rt_plan_file,
             plan_label="label",
             plan_name="my name",
         )
@@ -686,8 +692,9 @@ HALCYON_MLC_INDEX = {
 
 class TestHalcyonPrefabs(TestCase):
     def setUp(self) -> None:
+        self.halcyon_plan_file = get_file_from_cloud_test_repo(HALCYON_PLAN_FILE)
         self.pg = HalcyonPlanGenerator.from_rt_plan_file(
-            HALCYON_PLAN_FILE,
+            self.halcyon_plan_file,
             plan_label="label",
             plan_name="my name",
         )

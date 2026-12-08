@@ -36,8 +36,8 @@ from tests_basic.utils import (
 TEST_DIR_CT = ["ACR", "CT"]
 TEST_DIR_MR = ["ACR", "MRI"]
 
-get_folder_from_cloud_repo(TEST_DIR_CT)
-get_folder_from_cloud_repo(TEST_DIR_MR)
+# get_folder_from_cloud_repo(TEST_DIR_CT)
+# get_folder_from_cloud_repo(TEST_DIR_MR)
 
 
 class TestACRCT(TestCase, FromZipTesterMixin, InitTesterMixin):
