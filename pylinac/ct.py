@@ -2698,7 +2698,7 @@ class CatPhanBase(ResultsDataMixin[CatphanResult], QuaacMixin):
         )
         for page, ((img1, img2), text) in enumerate(zip(imgs, texts)):
             canvas.add_text(text=text)
-            for img, offset in zip((img1, img2), (12, 2)):
+            for img in [img1, img2]:
                 if img is not None:
                     data = io.BytesIO()
                     self.save_analyzed_subimage(data, img)
