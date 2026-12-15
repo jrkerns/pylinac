@@ -99,8 +99,8 @@ class TestPDF(unittest.TestCase):
         canvas.add_image(stream, dimensions=(5, 3))
         # add image with absolute location, should overwrite
         canvas.add_image(stream, location=(11, 20), dimensions=(7, 5))
-        # add three images last should go on new page
-        for _ in range(3):
+        # add three images last two should go on new page
+        for _ in range(4):
             canvas.add_image(stream)
         canvas.finish()
 

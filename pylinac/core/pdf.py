@@ -200,6 +200,7 @@ class PylinacCanvas:
         if y < MARGIN.Bottom and location[1] is None:
             self.add_new_page()
             y = self._current_height - height
+            self._current_height = y
         self.canvas.drawImage(
             image,
             x,
