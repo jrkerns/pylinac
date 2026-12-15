@@ -10,6 +10,11 @@ Legend
 * :bdg-primary:`Refactor` denotes a code refactor; usually this means an efficiency boost or code cleanup.
 * :bdg-danger:`Change` denotes a change that may break existing code.
 
+v3.51.0
+-------
+
+Only the version number changed. Functionality is unchanged from v3.50.0.
+
 v3.50.0
 -------
 
