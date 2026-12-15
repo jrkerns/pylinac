@@ -2696,18 +2696,16 @@ class CatPhanBase(ResultsDataMixin[CatphanResult], QuaacMixin):
         canvas = pdf.PylinacCanvas(
             filename, page_title=analysis_title, metadata=metadata, logo=logo
         )
-        if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 4.5), font_size=14)
-            canvas.add_text(text=notes, location=(1, 4))
-
         for page, ((img1, img2), text) in enumerate(zip(imgs, texts)):
+            canvas.add_text(text=text)
             for img, offset in zip((img1, img2), (12, 2)):
                 if img is not None:
                     data = io.BytesIO()
                     self.save_analyzed_subimage(data, img)
-                    canvas.add_image(data, location=(4, offset), dimensions=(15, 10))
-            canvas.add_text(text=text, location=(1.5, 23))
-            canvas.add_new_page()
+                    canvas.add_image(data, location=(4, None), dimensions=(15, 10))
+        if notes is not None:
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
         canvas.finish()
 
     def _zip_images(self) -> None:
