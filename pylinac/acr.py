@@ -785,27 +785,23 @@ class ACRCT(CatPhanBase, ResultsDataMixin[ACRCTResult]):
             A custom logo to use in the PDF report. If nothing is passed, the default pylinac logo is used.
         """
         analysis_title = f"{self._model} Analysis"
-        texts = [
-            " - ACR CT 464 Results - ",
-            f"HU Linearity ROIs: {self.ct_calibration_module.roi_vals_as_str}",
-            f"Low contrast visibility: {self.low_contrast_module.cnr():2.2f}",
-            f"Uniformity ROIs: {self.uniformity_module.roi_vals_as_str}",
-        ]
-        texts.append(f"BB distance: {self.uniformity_module.bb_distance_mm:2.2f} mm")
+        texts = [" - ACR CT 464 Results - ",
+                 f"HU Linearity ROIs: {self.ct_calibration_module.roi_vals_as_str}",
+                 f"Low contrast visibility: {self.low_contrast_module.cnr():2.2f}",
+                 f"Uniformity ROIs: {self.uniformity_module.roi_vals_as_str}",
+                 f"BB distance: {self.uniformity_module.bb_distance_mm:2.2f} mm"]
         analysis_images = self.save_images(to_stream=True)
 
         canvas = pdf.PylinacCanvas(
             filename, page_title=analysis_title, metadata=metadata, logo=logo
         )
-        if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 4.5), font_size=14)
-            canvas.add_text(text=notes, location=(1, 4))
-
-        for idx, text in enumerate(texts):
-            canvas.add_text(text=text, location=(1.5, 23 - idx * 0.5))
+        canvas.add_text(text=texts)
         for page, img in enumerate(analysis_images):
-            canvas.add_new_page()
-            canvas.add_image(img, location=(1, 5), dimensions=(18, 18))
+            canvas.add_image(img, dimensions=(18, 18))
+
+        if notes is not None:
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
         canvas.finish()
 
         if open_file:
@@ -2317,24 +2313,14 @@ class ACRMRILarge(CatPhanBase, ResultsDataMixin[ACRMRIResult]):
         analysis_title = f"{self._model} Analysis"
         analysis_images = self.save_images(to_stream=True)
 
-        canvas = pdf.PylinacCanvas(
-            filename, page_title=analysis_title, metadata=metadata
-        )
-        if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 4.5), font_size=14)
-            canvas.add_text(text=notes, location=(1, 4))
-
-        shortened_texts = [
-            textwrap.wrap(r, width=110) for r in self.results(as_str=False)
-        ]
-        idx = 0
-        for items in enumerate(shortened_texts):
-            for text in items:
-                canvas.add_text(text=text, location=(1.5, 25 - idx * 0.5))
-                idx += 1
+        canvas = pdf.PylinacCanvas(filename, page_title=analysis_title, metadata=metadata)
+        shortened_texts = [line for r in self.results(as_str=False) for line in textwrap.wrap(r, width=110) ]
+        canvas.add_text(text=shortened_texts)
         for page, img in enumerate(analysis_images):
-            canvas.add_new_page()
-            canvas.add_image(img, location=(1, 5), dimensions=(18, 18))
+            canvas.add_image(img, dimensions=(18, 18))
+        if notes is not None:
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
         canvas.finish()
 
         if open_file:
