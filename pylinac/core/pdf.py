@@ -180,6 +180,7 @@ class PylinacCanvas:
             # if we are floating check we are not writing off the bottom of the page
             if y - font_size < MARGIN.Bottom:
                 self.add_new_page()
+                y = self._current_height
         else:
             y = location[1] * cm
         textobj.setTextOrigin(x, y)
