@@ -524,15 +524,13 @@ class CheesePhantomBase(CatPhanBase, ResultsDataMixin[CheeseResult]):
             metadata=metadata,
             logo=logo,
         )
-        if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 4.5), font_size=14)
-            canvas.add_text(text=notes, location=(1, 4))
-
-        canvas.add_text(text=self.results(as_list=True), location=(3, 23), font_size=16)
+        canvas.add_text(text=self.results(as_list=True))
         data = io.BytesIO()
         self.save_analyzed_image(data)
-        canvas.add_new_page()
-        canvas.add_image(data, location=(0, 4), dimensions=(22, 22))
+        canvas.add_image(data, location=(0, None), dimensions=(22, 22))
+        if notes is not None:
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
         canvas.finish()
         if open_file:
             webbrowser.open(filename)
