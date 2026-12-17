@@ -1,5 +1,23 @@
 """Module for constructing and interacting with PDF reports for Pylinac.
-Modified 15/12/2026 AC Chamberlain to allow floating text and images."""
+Modified 15/12/2026 AC Chamberlain to allow floating text and images. The y drawing position is given by
+_current_height
+
+Usage:
+    import io
+    from pylinac.core.pdf import PylinacCanvas
+    from PIL import Image
+
+    canvas = PylinacCanvas("test.pdf", page_title="Test", metadata={"Institution": "Home"})
+    text = "Hello world"
+    canvas.add_text(text)
+    image = Image.open(canvas._logo)
+    stream = io.BytesIO()
+    image.save(stream, format="PNG")
+    canvas.add_image(stream)
+    canvas.add_new_page()
+    # add some more stuff
+    canvas.finish()
+"""
 
 from __future__ import annotations
 
@@ -131,7 +149,7 @@ class PylinacCanvas:
         font_size: int = 10,
         font: str | None = None,
     ) -> None:
-        """Generic text drawing function.
+        """Draw string or list of strings. If no location defined will print at left margin next line.
 
         Parameters
         ----------
@@ -145,6 +163,12 @@ class PylinacCanvas:
             Text font size.
         font : str
             Text font name, e.g. Helvetica, Courier, Times Roman
+
+        Usage
+        -----
+        add_text(text): prints text at (MARGIN.Left, _current_line)
+        add_text(text, location=(3, None): prints text offset at (3, _current_line)
+        add_text(text, location=(3, 20): prints text at (3, 20). Does not check for pagination
         """
         font = font or self._font
         textobj = self.canvas.beginText()
@@ -190,7 +214,23 @@ class PylinacCanvas:
     ) -> None:
         """Places an image on the canvas. Image position is specified by the bottom left corner.
         If location is not specified prints on next line, left margin. If dimensions are not specified
-        prints 1 pixel/point."""
+        prints 1 pixel/point.
+
+        Parameters
+        ----------
+            image_data : Formatted file stream with image
+            location : Position of the image. Default is (None, None) in which case the image will be postioned with
+                the top left corner at (MARGIN.Left, _current_height)
+            dimensions : Size of the image. Default is (None, None) in which case the image will print 1 pixel/point
+            preserve_aspect_ratio: Use with dimensions to keep the aspect ratio correct
+
+        Usage
+        -----
+            add_image(image): for image floating at left margin, _current_height
+            add_image(image, dimensions=(5, 3)): for image floating at left margin, _current_height in 5x3 box
+            add_image(image, location=(5, None)) for image offset at _current_height
+            add_image(image,location=(5,10)) for image absolute position on page
+        """
         image_data.seek(0)
         image = ImageReader(Image.open(image_data))
 
