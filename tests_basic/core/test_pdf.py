@@ -21,6 +21,7 @@ from pylinac import (
     StandardImagingFC2,
     Starshot,
     WinstonLutz,
+    TomoCheese
 )
 
 CUSTOM_LOGO = Path(__file__).parent / "rm-logo.png"  # stuffcicles
@@ -184,6 +185,13 @@ class TestPDF(unittest.TestCase):
 
     def test_winston_lutz(self):
         fa = WinstonLutz.from_demo_images()
+        fa.analyze()
+        with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
+            # shouldn't raise.
+            fa.publish_pdf(tf)
+
+    def test_tomo_cheese(self):
+        fa = TomoCheese.from_demo_images()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
