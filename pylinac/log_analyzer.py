@@ -2043,29 +2043,39 @@ class Dynalog(LogBase):
                 f"95th Percentile error (mm): {self.axis_data.mlc.get_error_percentile(95) * 10:2.2f}",
                 f"Number of beam holdoffs: {self.num_beamholds}",
                 f"Gamma pass (%): {self.fluence.gamma.pass_prcnt:2.1f}",
-                f"Gamma average: {self.fluence.gamma.avg_gamma:2.2f}",
-            ],
-            location=(10, 25.5),
-        )
-        for idx, (x, y, graph) in enumerate(
-            zip((2, 11, 2, 11), (14, 14, 6, 6), ("actual", "expected", "gamma", ""))
-        ):
-            data = BytesIO()
-            if idx != 3:
-                self.save_subimage(data, graph, fontsize=20)
-            else:
-                self.save_subgraph(data, "gamma", fontsize=20, labelsize=12)
-            canvas.add_image(data, location=(x, y), dimensions=(9, 9))
+                f"Gamma average: {self.fluence.gamma.avg_gamma:2.2f}"])
+
+        prev_height = canvas.current_height
+        data = BytesIO()
+        self.save_subimage(data, "actual", fontsize=20)
+        canvas.add_image(data, dimensions=(9, 9))
+
+        canvas.current_height = prev_height
+        data = BytesIO()
+        self.save_subimage(data, "expected", fontsize=20)
+        canvas.add_image(data, location=(11, None), dimensions=(9, 9))
+
+        prev_height = canvas.current_height
+        data = BytesIO()
+        self.save_subimage(data, "gamma", fontsize=20)
+        canvas.add_image(data, dimensions=(9, 9))
+
+        canvas.current_height = prev_height
+        data = BytesIO()
+        self.save_subgraph(data, "gamma", fontsize=20)
+        canvas.add_image(data, location=(11, None), dimensions=(9, 9))
+
+        data = BytesIO()
+        self.save_subgraph(data, Graph.HISTOGRAM, fontsize=20, labelsize=12)
+        canvas.add_image(data, location=(4, None), dimensions=(12, 12))
+
+        data = BytesIO()
+        self.save_subgraph(data, Graph.RMS, fontsize=20, labelsize=12)
+        canvas.add_image(data, location=(4, None), dimensions=(12, 12))
+
         if notes is not None:
-            canvas.add_text(location=(1, 5.5), font_size=14, text="Notes:")
-            canvas.add_text(location=(1, 5), text=notes)
-        canvas.add_new_page()
-        for idx, (x, y, graph) in enumerate(
-            zip((5, 5), (13, 2), (Graph.HISTOGRAM, Graph.RMS))
-        ):
-            data = BytesIO()
-            self.save_subgraph(data, graph, fontsize=20, labelsize=12)
-            canvas.add_image(location=(x, y), dimensions=(13, 13), image_data=data)
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
         canvas.finish()
 
         if open_file:
@@ -2698,33 +2708,39 @@ class TrajectoryLog(LogBase):
                 f"95th Percentile error (mm): {self.axis_data.mlc.get_error_percentile(95) * 10:2.2f}",
                 f"Number of beam holdoffs: {self.num_beamholds}",
                 f"Gamma pass (%): {self.fluence.gamma.pass_prcnt:2.1f}",
-                f"Gamma average: {self.fluence.gamma.avg_gamma:2.2f}",
-            ],
-            location=(10, 25.5),
-        )
-        for idx, (x, y, graph) in enumerate(
-            zip(
-                (2, 11, 2, 11),
-                (14, 14, 6, 6),
-                (Fluence.ACTUAL, Fluence.EXPECTED, Fluence.GAMMA, ""),
-            )
-        ):
-            data = BytesIO()
-            if graph != "":
-                self.save_subimage(data, graph, fontsize=20)
-            else:
-                self.save_subgraph(data, Graph.GAMMA, fontsize=20, labelsize=12)
-            canvas.add_image(data, location=(x, y), dimensions=(9, 9))
+                f"Gamma average: {self.fluence.gamma.avg_gamma:2.2f}"])
+
+        prev_height = canvas.current_height
+        data = BytesIO()
+        self.save_subimage(data, Fluence.ACTUAL, fontsize=20)
+        canvas.add_image(data, dimensions=(9, 9))
+
+        canvas.current_height = prev_height
+        data = BytesIO()
+        self.save_subimage(data, Fluence.EXPECTED, fontsize=20)
+        canvas.add_image(data, location=(11, None), dimensions=(9, 9))
+
+        prev_height = canvas.current_height
+        data = BytesIO()
+        self.save_subimage(data, Fluence.GAMMA, fontsize=20)
+        canvas.add_image(data, dimensions=(9, 9))
+
+        canvas.current_height = prev_height
+        data = BytesIO()
+        self.save_subgraph(data, Graph.GAMMA, fontsize=20)
+        canvas.add_image(data, location=(11, None), dimensions=(9, 9))
+
+        data = BytesIO()
+        self.save_subgraph(data, Graph.HISTOGRAM, fontsize=20, labelsize=12)
+        canvas.add_image(data, location=(4, None), dimensions=(12, 12))
+
+        data = BytesIO()
+        self.save_subgraph(data, Graph.RMS, fontsize=20, labelsize=12)
+        canvas.add_image(data, location=(4, None), dimensions=(12, 12))
+
         if notes is not None:
-            canvas.add_text(location=(1, 5.5), font_size=14, text="Notes:")
-            canvas.add_text(location=(1, 5), text=notes)
-        canvas.add_new_page()
-        for idx, (x, y, graph) in enumerate(
-            zip((5, 5), (13, 2), (Graph.HISTOGRAM, Graph.RMS))
-        ):
-            data = BytesIO()
-            self.save_subgraph(data, graph, fontsize=20, labelsize=12)
-            canvas.add_image(location=(x, y), dimensions=(13, 13), image_data=data)
+            canvas.add_text(font_size=14, text="Notes:")
+            canvas.add_text(text=notes)
         canvas.finish()
 
         if open_file:
