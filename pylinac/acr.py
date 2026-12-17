@@ -2313,8 +2313,8 @@ class ACRMRILarge(CatPhanBase, ResultsDataMixin[ACRMRIResult]):
         analysis_title = f"{self._model} Analysis"
         analysis_images = self.save_images(to_stream=True)
 
-        canvas = pdf.PylinacCanvas(filename, page_title=analysis_title, metadata=metadata)
-        shortened_texts = [line for r in self.results(as_str=False) for line in textwrap.wrap(r, width=110) ]
+        canvas = pdf.PylinacCanvas(filename, page_title=analysis_title, metadata=metadata, logo=logo)
+        shortened_texts = [line for r in self.results(as_str=False) for line in textwrap.wrap(r, width=110)]
         canvas.add_text(text=shortened_texts)
         for page, img in enumerate(analysis_images):
             canvas.add_image(img, dimensions=(18, 18))
