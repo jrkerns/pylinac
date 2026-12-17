@@ -51,7 +51,7 @@ class PylinacCanvas:
         page_title: str,
         font: str = "Helvetica",
         metadata: dict | None = None,
-        metadata_location: tuple = (2, 25.5),
+        metadata_location: tuple = (None, None),
         logo: Path | str | None = None,
     ):
         self.canvas = Canvas(filename, pagesize=A4)
@@ -63,16 +63,18 @@ class PylinacCanvas:
         self._logo = logo or get_logo()
         self._metadata_location = metadata_location     # deprecated
         self._generate_pylinac_template_theme()
+        self._add_metadata()
 
     def add_new_page(self) -> None:
         self.canvas.showPage()
         self._current_height = MARGIN.Top
         self._generate_pylinac_template_theme()
+        self._add_metadata()
 
     def _add_metadata(self) -> None:
-        if self._metadata is None:
-            return
-        else:
+        if (self._metadata is not None
+                and self._metadata_location[0] is not None
+                and self._metadata_location[1] is not None):
             text = ["Metadata:"]
             for key, value in self._metadata.items():
                 text.append(f"{key}: {value}")
@@ -93,8 +95,10 @@ class PylinacCanvas:
         self.canvas.setFont("Helvetica", 24)
         self.canvas.drawCentredString(self._width/2, MARGIN.Top - 1.5 * cm, text=self._title)
 
-        # write meta-data top left
-        if self._metadata is not None:
+        # write meta-data top left if location not defined
+        if (self._metadata is not None
+            and self._metadata_location[0] is None
+            and self._metadata_location[1] is None):
             self.canvas.setFont("Helvetica-Bold", 10)
             self._current_height -= 12  # line height 12 points
             self.canvas.drawRightString(MARGIN.Right, self._current_height, "Metadata:")
@@ -103,8 +107,9 @@ class PylinacCanvas:
                 self._current_height -= 12         # line height 12 points
                 self.canvas.drawRightString(MARGIN.Right, self._current_height, f"{key}: {value}")
 
-        # draw divider, line must below both logo and metadata
-        self._current_height = MARGIN.Top - 3 * cm if self._current_height > MARGIN.Top - 3 * cm else self._current_height
+        # draw divider, line must go below both logo and metadata
+        self._current_height = MARGIN.Top - 3 * cm if self._current_height > MARGIN.Top - 3 * cm \
+            else self._current_height
         self.canvas.line(MARGIN.Left, self._current_height, MARGIN.Right, self._current_height)
         self._current_height -= 12  # line height 12 points
 

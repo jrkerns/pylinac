@@ -40,6 +40,23 @@ class TestPDF(unittest.TestCase):
         canvas.add_new_page()
         canvas.finish()
 
+    def test_metadata_location(self):
+        """Test header. At the moment only tests if it can be written. Layout has to
+        be visually inspected. TODO add layout tests."""
+
+        canvas = PylinacCanvas("test_metadata_loc.pdf",
+                               page_title="Test",
+                               metadata={"Institution": "Home",
+                                         "Machine": "Heap of Junk",
+                                         "Author": "Me",
+                                         "Study": "Not today",
+                                         "Series": "Far too many",
+                                         "One more": "dir entry",
+                                         "Another": "dir entry"})
+        canvas._metadata_location = (2, 25)
+        canvas.add_new_page()
+        canvas.finish()
+
     def test_add_text(self):
         """Test text layout of pdf and pagination. At the moment only tests if it can be written. Layout has to
         be visually inspected. TODO add layout tests."""
