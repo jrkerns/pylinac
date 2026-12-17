@@ -258,3 +258,11 @@ class PylinacCanvas:
     def finish(self) -> None:
         self.canvas.showPage()
         self.canvas.save()
+
+    @property
+    def current_height(self):
+        return self._current_height
+
+    @current_height.setter
+    def current_height(self, height):
+        self._current_height = height
