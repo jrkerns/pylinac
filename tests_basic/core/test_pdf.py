@@ -30,6 +30,7 @@ METADATA = {"Institution": "Home",
             "Author": "Me",
             "Study": "Not today",
             "Series": "Far too many"}
+NOTES = ["This is a test PDF", "For testing puposes only"]
 DELETE = False                                       # whether to delete the temp files or not. Useful for inspecting
 
 
@@ -110,7 +111,7 @@ class TestPDF(unittest.TestCase):
         pf = PicketFence.from_demo_image()
         pf.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
-            pf.publish_pdf(tf)
+            pf.publish_pdf(tf, metadata=METADATA, notes=NOTES)
 
     def test_custom_logo_str(self):
         pf = PicketFence.from_demo_image()
@@ -133,66 +134,66 @@ class TestPDF(unittest.TestCase):
         ct.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            ct.publish_pdf(tf)
+            ct.publish_pdf(tf, metadata=METADATA, notes=NOTES)
 
     def test_field_analysis(self):
         fa = FieldAnalysis.from_demo_image()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf)
+            fa.publish_pdf(tf, metadata=METADATA, notes=NOTES)
 
     def test_dynalog(self):
         dyn = Dynalog.from_demo()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            dyn.publish_pdf(tf)
+            dyn.publish_pdf(tf, metadata=METADATA, notes=NOTES)
 
     def test_planar_imaging(self):
         fa = LeedsTOR.from_demo_image()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf)
+            fa.publish_pdf(tf, metadata=METADATA, notes=NOTES)
 
     def test_fc2(self):
         fa = StandardImagingFC2.from_demo_image()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf)
+            fa.publish_pdf(tf, metadata=METADATA, notes=NOTES)
 
     def test_quart(self):
         fa = QuartDVT.from_demo_images()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf)
+            fa.publish_pdf(tf, metadata=METADATA, notes=NOTES)
 
     def test_starshot(self):
         fa = Starshot.from_demo_image()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf)
+            fa.publish_pdf(tf, metadata=METADATA, notes=NOTES)
 
     def test_vmat(self):
         fa = DRGS.from_demo_images()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf)
+            fa.publish_pdf(tf, metadata=METADATA, notes=NOTES)
 
     def test_winston_lutz(self):
         fa = WinstonLutz.from_demo_images()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf)
+            fa.publish_pdf(tf, metadata=METADATA, notes=NOTES)
 
     def test_tomo_cheese(self):
         fa = TomoCheese.from_demo_images()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf)
+            fa.publish_pdf(tf, metadata=METADATA, notes=NOTES)
