@@ -1,3 +1,6 @@
+"""Test PDF creation and layout"""
+# TODO check layout using fitz
+
 import os.path
 import io
 import tempfile
@@ -10,7 +13,6 @@ from pylinac.core.pdf import PylinacCanvas
 from pylinac import (
     DRGS,
     CatPhan604,
-    ACRCT,
     Dynalog,
     FieldAnalysis,
     LeedsTOR,
@@ -33,7 +35,7 @@ DELETE = False                                       # whether to delete the tem
 class TestPDF(unittest.TestCase):
     def test_pylinac_template_logo_only(self):
         """Test header. At the moment only tests if it can be written. Layout has to
-        be visually inspected. TODO add layout tests."""
+        be visually inspected."""
 
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             canvas = PylinacCanvas(tf, page_title="Test")
@@ -44,7 +46,7 @@ class TestPDF(unittest.TestCase):
 
     def test_metadata_location(self):
         """Test header. At the moment only tests if it can be written. Layout has to
-        be visually inspected. TODO add layout tests."""
+        be visually inspected."""
 
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             canvas = PylinacCanvas(tf, page_title="Test", metadata=METADATA)
@@ -55,7 +57,7 @@ class TestPDF(unittest.TestCase):
 
     def test_add_text(self):
         """Test text layout of pdf and pagination. At the moment only tests if it can be written. Layout has to
-        be visually inspected. TODO add layout tests."""
+        be visually inspected."""
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             canvas = PylinacCanvas(tf, page_title="Test", metadata=METADATA)
 
@@ -86,7 +88,7 @@ class TestPDF(unittest.TestCase):
 
     def test_add_image(self):
         """Test text layout of pdf and pagination. At the moment only tests if it can be written. Layout has to
-        be visually inspected. TODO add layout tests."""
+        be visually inspected."""
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             canvas = PylinacCanvas(tf, page_title="Test", metadata=METADATA)
             image = Image.open(canvas._logo)
@@ -130,59 +132,59 @@ class TestPDF(unittest.TestCase):
         ct.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            ct.publish_pdf(tf, logo=CUSTOM_LOGO)
+            ct.publish_pdf(tf)
 
     def test_field_analysis(self):
         fa = FieldAnalysis.from_demo_image()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf, logo=CUSTOM_LOGO)
+            fa.publish_pdf(tf)
 
     def test_dynalog(self):
         dyn = Dynalog.from_demo()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            dyn.publish_pdf(tf, logo=CUSTOM_LOGO)
+            dyn.publish_pdf(tf)
 
     def test_planar_imaging(self):
         fa = LeedsTOR.from_demo_image()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf, logo=CUSTOM_LOGO)
+            fa.publish_pdf(tf)
 
     def test_fc2(self):
         fa = StandardImagingFC2.from_demo_image()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf, logo=CUSTOM_LOGO)
+            fa.publish_pdf(tf)
 
     def test_quart(self):
         fa = QuartDVT.from_demo_images()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf, logo=CUSTOM_LOGO)
+            fa.publish_pdf(tf)
 
     def test_starshot(self):
         fa = Starshot.from_demo_image()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf, logo=CUSTOM_LOGO)
+            fa.publish_pdf(tf)
 
     def test_vmat(self):
         fa = DRGS.from_demo_images()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf, logo=CUSTOM_LOGO)
+            fa.publish_pdf(tf)
 
     def test_winston_lutz(self):
         fa = WinstonLutz.from_demo_images()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
-            fa.publish_pdf(tf, logo=CUSTOM_LOGO)
+            fa.publish_pdf(tf)
