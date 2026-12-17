@@ -15,6 +15,7 @@ from pylinac import (
     CatPhan604,
     Dynalog,
     FieldAnalysis,
+    FieldProfileAnalysis,
     LeedsTOR,
     PicketFence,
     QuartDVT,
@@ -138,6 +139,13 @@ class TestPDF(unittest.TestCase):
 
     def test_field_analysis(self):
         fa = FieldAnalysis.from_demo_image()
+        fa.analyze()
+        with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
+            # shouldn't raise.
+            fa.publish_pdf(tf, metadata=METADATA, notes=NOTES)
+
+    def test_field_profile_analysis(self):
+        fa = FieldProfileAnalysis.from_demo_image()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
