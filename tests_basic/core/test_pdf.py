@@ -106,6 +106,11 @@ class TestPDF(unittest.TestCase):
             # add three images last two should go on new page
             for _ in range(4):
                 canvas.add_image(stream)
+            # add two images side by side
+            height = canvas.current_height
+            canvas.add_image(stream, dimensions=(5, 3))
+            canvas.current_height = height
+            canvas.add_image(stream, location=(10, None), dimensions=(5, 3))
             canvas.finish()
 
     def test_normal_pdf(self):
