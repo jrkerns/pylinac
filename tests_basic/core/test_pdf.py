@@ -14,6 +14,7 @@ from pylinac import (
     DRGS,
     CatPhan604,
     Dynalog,
+    TrajectoryLog,
     FieldAnalysis,
     FieldProfileAnalysis,
     LeedsTOR,
@@ -158,6 +159,12 @@ class TestPDF(unittest.TestCase):
 
     def test_dynalog(self):
         dyn = Dynalog.from_demo()
+        with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
+            # shouldn't raise.
+            dyn.publish_pdf(tf, metadata=METADATA, notes=NOTES)
+
+    def test_trajectorylog(self):
+        dyn = TrajectoryLog.from_demo()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
             dyn.publish_pdf(tf, metadata=METADATA, notes=NOTES)
