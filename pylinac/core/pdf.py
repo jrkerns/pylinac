@@ -190,7 +190,7 @@ class PylinacCanvas:
             textobj.textLine(text)
         # many lines, check we don't write off end of page
         elif isinstance(text, list):
-            for line in text:
+            for line in text[:-1]:
                 textobj.textLine(line)
                 # if we are floating check we don't go off the page
                 if (textobj.getY() - font_size < MARGIN.Bottom) and (location[1] is None):
@@ -201,6 +201,7 @@ class PylinacCanvas:
                     textobj = self.canvas.beginText()
                     textobj.setTextOrigin(x, y)
                     textobj.setFont(font, int(font_size))
+            textobj.textLines(text[-1])
         self.canvas.drawText(textobj)
 
         # update to below text
