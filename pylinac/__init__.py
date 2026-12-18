@@ -29,6 +29,7 @@ from .planar_imaging import (
     SNCFSQA,
     SNCMV,
     SNCMV12510,
+    ACRDigitalMammography,
     DoselabMC2kV,
     DoselabMC2MV,
     DoselabRLf,

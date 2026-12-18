@@ -17,6 +17,7 @@ from plotly import graph_objects as go
 from scipy.ndimage import rotate
 
 from pylinac import (
+    ACRDigitalMammography,
     DoselabMC2kV,
     DoselabMC2MV,
     DoselabRLf,
@@ -33,7 +34,6 @@ from pylinac.planar_imaging import (
     SNCFSQA,
     SNCMV,
     SNCMV12510,
-    ACRDigitalMammography,
     IMTLRad,
     IsoAlign,
     LeedsTORBlue,
@@ -1806,3 +1806,11 @@ class TestSNCMVResultsData(ResultsDataBase, TestCase):
 
 class TestIMTLRadResultsData(ResultsDataBase, TestCase):
     model = IMTLRad
+
+
+def test_acr_digital_mammography_is_exported_from_the_package():
+    """The class is part of the public API, so the package imports it: before
+    this, only ``pylinac.planar_imaging`` had it."""
+    from pylinac import planar_imaging
+
+    assert ACRDigitalMammography is planar_imaging.ACRDigitalMammography
