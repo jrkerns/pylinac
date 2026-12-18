@@ -1641,6 +1641,7 @@ class LogBase:
         self, filename: str | BinaryIO, img: Fluence, fontsize: int, **kwargs
     ):
         """Save a subimage to file"""
+        plt.clf()
         self.plot_subfluence(img, show=False, fontsize=fontsize)
         plt.savefig(filename, **kwargs)
         plt.close()
@@ -1687,6 +1688,7 @@ class LogBase:
         labelsize: int = 8,
         **kwargs,
     ):
+        plt.clf()
         self.plot_subgraph(graph, show=False, fontsize=fontsize, labelsize=labelsize)
         plt.savefig(filename, **kwargs)
         plt.close()

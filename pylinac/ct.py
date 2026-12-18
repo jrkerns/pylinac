@@ -2298,6 +2298,7 @@ class CatPhanBase(ResultsDataMixin[CatphanResult], QuaacMixin):
         """
         self.plot_analyzed_image(show=False)
         plt.savefig(filename, **kwargs)
+        plt.close()
 
     def plot_analyzed_subimage(
         self,
