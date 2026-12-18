@@ -1578,20 +1578,19 @@ class PicketFence(ResultsDataMixin[PFResult], QuaacMixin):
         canvas = pdf.PylinacCanvas(
             filename, page_title="Picket Fence Analysis", metadata=metadata, logo=logo
         )
+        canvas.add_text(text=self.results(as_list=True))
+
         data = io.BytesIO()
         self.save_analyzed_image(data, leaf_error_subplot=True)
-        canvas.add_image(data, location=(3, 5), dimensions=(15, 15))
-        canvas.add_text(
-            text=self.results(as_list=True), location=(1.5, 22), font_size=14
-        )
-        if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 5.5), font_size=14)
-            canvas.add_text(text=notes, location=(1, 5))
+        canvas.add_image(data, location=(2, None), dimensions=(15, 15))
 
-        canvas.add_new_page()
         hist = io.BytesIO()
         self.save_histogram(hist, bins)
-        canvas.add_image(hist, location=(3, 8), dimensions=(15, 15))
+        canvas.add_image(hist, location=(3, None), dimensions=(15, 15))
+        if notes is not None:
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
+
         canvas.finish()
 
         if open_file:
