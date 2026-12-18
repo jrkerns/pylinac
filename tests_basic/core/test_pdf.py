@@ -49,6 +49,14 @@ class TestPDF(unittest.TestCase):
             canvas.add_new_page()
             canvas.finish()
 
+    def test_very_long_header(self):
+        """Test header. At the moment only tests if it can be written. Layout has to
+        be visually inspected."""
+
+        with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
+            canvas = PylinacCanvas(tf, page_title="THIS IS A VERY LONG HEADER THAT SHOULD WRAP", metadata=METADATA)
+            canvas.finish()
+
     def test_metadata_location(self):
         """Test header. At the moment only tests if it can be written. Layout has to
         be visually inspected."""

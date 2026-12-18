@@ -22,6 +22,7 @@ Usage:
 from __future__ import annotations
 
 import io
+import textwrap
 from datetime import datetime
 from pathlib import Path
 from typing import NamedTuple
@@ -109,9 +110,6 @@ class PylinacCanvas:
             mask="auto",
             preserveAspectRatio=True,
         )
-        # draw title
-        self.canvas.setFont("Helvetica", 24)
-        self.canvas.drawCentredString(self._width/2, MARGIN.Top - 1.5 * cm, text=self._title)
 
         # write meta-data top left if location not defined
         if (self._metadata is not None
@@ -125,9 +123,24 @@ class PylinacCanvas:
                 self._current_height -= 12         # line height 12 points
                 self.canvas.drawRightString(MARGIN.Right, self._current_height, f"{key}: {value}")
 
-        # draw divider, line must go below both logo and metadata
-        self._current_height = MARGIN.Top - 3 * cm if self._current_height > MARGIN.Top - 3 * cm \
-            else self._current_height
+        # line must be below both logo and metadata
+        if self._current_height > MARGIN.Top - 3 * cm:
+            self._current_height = MARGIN.Top - 3 * cm
+
+        # draw title last centred between logo and metadata
+        self.canvas.setFont("Helvetica", 24)
+        title_text = textwrap.wrap(self._title, width=17)
+        title_height = len(title_text) * (24 + 12) - 12    # height is number of lines + spacing between lines
+        header_height = MARGIN.Top - self._current_height
+        title_top = MARGIN.Top - (header_height - title_height) / 2 if header_height > title_height else MARGIN.Top
+        for line in title_text:
+            title_top -= 24                                # text postion is bottom right
+            self.canvas.drawCentredString(self._width/2, title_top, text=line)
+            title_top -= 12                                # 1.5 line spacing
+        if self._current_height > title_top:
+            self._current_height = title_top
+
+        # draw divider, line must go below both logo, title and metadata
         self.canvas.line(MARGIN.Left, self._current_height, MARGIN.Right, self._current_height)
         self._current_height -= 12  # line height 12 points
 
