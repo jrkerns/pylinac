@@ -21,6 +21,7 @@ from pylinac import (
     PicketFence,
     QuartDVT,
     StandardImagingFC2,
+    ACRDigitalMammography,
     Starshot,
     WinstonLutz,
     TomoCheese
@@ -178,6 +179,13 @@ class TestPDF(unittest.TestCase):
 
     def test_fc2(self):
         fa = StandardImagingFC2.from_demo_image()
+        fa.analyze()
+        with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
+            # shouldn't raise.
+            fa.publish_pdf(tf, metadata=METADATA, notes=NOTES)
+
+    def test_acr_digital_mammography(self):
+        fa = ACRDigitalMammography.from_demo_image()
         fa.analyze()
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             # shouldn't raise.
