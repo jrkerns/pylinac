@@ -2703,7 +2703,8 @@ class CatPhanBase(ResultsDataMixin[CatphanResult], QuaacMixin):
                 if img is not None:
                     data = io.BytesIO()
                     self.save_analyzed_subimage(data, img)
-                    canvas.add_image(data, location=(4, None), dimensions=(15, 10))
+                    canvas.add_image(data, dimensions=(15, 10))
+            canvas.add_text("", font_size=20)
         if notes is not None:
             canvas.add_text(text="Notes:", font_size=14)
             canvas.add_text(text=notes)
@@ -2946,7 +2947,7 @@ class CatPhanBase(ResultsDataMixin[CatphanResult], QuaacMixin):
             f"HU Linearity tolerance: {self.ctp404.hu_tolerance}",
             "HU Linearity ROIs:",
             # wrap so it doesn't fall off the page in PDFs
-            *textwrap.wrap(self.ctp404.roi_vals_as_str, width=50),
+            *textwrap.wrap(self.ctp404.roi_vals_as_str, width=70),
             f"HU Passed?: {self.ctp404.passed_hu}",
             f"Low contrast visibility: {self.ctp404.lcv:2.2f}",
             f"Geometric Line Average (mm): {self.ctp404.avg_line_length:2.2f}",
