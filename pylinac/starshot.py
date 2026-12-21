@@ -811,35 +811,34 @@ class Starshot(ResultsDataMixin[StarshotResults], QuaacMixin):
             filename, page_title="Starshot Analysis", metadata=metadata, logo=logo
         )
         has_reference = self.reference_point is not None
-        image_heights = (1.5, 11.5) if has_reference else (2, 11.5)
-        image_size = 9.5 if has_reference else 13
-        for img, height in zip(("wobble", "asdf"), image_heights):
-            data = io.BytesIO()
-            self.save_analyzed_subimage(data, img)
-            canvas.add_image(
-                data,
-                location=((21 - image_size) / 2 if has_reference else 4, height),
-                dimensions=(image_size, image_size),
-            )
+
+        # add text
         text = [
             "Starshot results:",
             f"Source-to-Image Distance (mm): {self.image.sid:2.0f}",
             f"Tolerance (mm): {self.tolerance:2.1f}",
             f"Minimum circle diameter (mm): {self.wobble.radius_mm * 2:2.2f}",
         ]
-        canvas.add_text(text=text, location=(10, 25.5), font_size=12)
         if has_reference:
-            canvas.add_text(
-                text=self._reference_point_text(), location=(1.5, 22.7), font_size=10
+            text.append("")                                # insert blank line
+            text.append(self._reference_point_text())
+        canvas.add_text(text=text)
+
+        # add images
+        image_size = 13
+        for img in ["asdf", "wobble"]:
+            data = io.BytesIO()
+            self.save_analyzed_subimage(data, img)
+            canvas.add_image(
+                data,
+                location=((21 - image_size) / 2 if has_reference else 4, None),
+                dimensions=(image_size, image_size * 0.75),
             )
+
+        # add notes
         if notes is not None:
-            if has_reference:
-                canvas.add_new_page()
-                canvas.add_text(text="Notes:", location=(1, 22), font_size=14)
-                canvas.add_text(text=notes, location=(1, 21.5))
-            else:
-                canvas.add_text(text="Notes:", location=(1, 5.5), font_size=14)
-                canvas.add_text(text=notes, location=(1, 5))
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
         canvas.finish()
 
         if open_file:
