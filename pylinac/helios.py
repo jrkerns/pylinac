@@ -1208,7 +1208,7 @@ class GEHeliosCTDaily(CatPhanBase, ResultsDataMixin[GEHeliosResult]):
         shortened_texts = [line for r in self.results(as_str=False) for line in textwrap.wrap(r, width=110)]
         canvas.add_text(text=shortened_texts)
         for page, img in enumerate(analysis_images):
-            canvas.add_image(img, dimensions=(18, 18))
+            canvas.add_image(img, dimensions=(16, 12))
         if notes is not None:
             canvas.add_text(text="Notes:", font_size=14)
             canvas.add_text(text=notes)
