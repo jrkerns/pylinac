@@ -527,7 +527,7 @@ class CheesePhantomBase(CatPhanBase, ResultsDataMixin[CheeseResult]):
         canvas.add_text(text=self.results(as_list=True))
         data = io.BytesIO()
         self.save_analyzed_image(data)
-        canvas.add_image(data, location=(0, None), dimensions=(22, 22))
+        canvas.add_image(data, dimensions=(20, 15))
         if notes is not None:
             canvas.add_text(text="Notes:", font_size=14)
             canvas.add_text(text=notes)
