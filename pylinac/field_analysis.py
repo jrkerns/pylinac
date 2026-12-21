@@ -1161,18 +1161,19 @@ class FieldAnalysis(ResultsDataMixin[FieldResult], QuaacMixin):
         # draw vertical profile
         stream = io.BytesIO()
         self._save_plot(self._plot_vert, stream)
-        canvas.add_image(stream, location=(-4, None), dimensions=(28, 12))
+        canvas.add_image(stream, dimensions=(16, 12))
 
         # draw horizontal profile
         stream = io.BytesIO()
         self._save_plot(self._plot_horiz, stream)
-        canvas.add_image(stream, location=(-4, None), dimensions=(28, 12))
+        canvas.add_image(stream, dimensions=(16, 12))
 
         # draw image on last page if it's an EPID image. Skip if a device as there's no image
         if not hasattr(self, "device"):
             stream = io.BytesIO()
             self._save_plot(self._plot_image, stream, title="Image")
-            canvas.add_image(stream, dimensions=(18, 20))
+            canvas.add_image(stream, dimensions=(16, 12))
+        canvas.add_text("", font_size=20)
 
         if notes is not None:
             canvas.add_text(text="Notes:", font_size=14)
