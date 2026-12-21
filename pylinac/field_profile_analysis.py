@@ -428,11 +428,11 @@ class FieldProfileAnalysis(ResultsDataMixin[FieldProfileResult]):
         plot_kwargs = plot_kwargs or {}
         figs = self.plot_analyzed_images(show=False, **plot_kwargs)
         for fig in figs[::-1]:
-            canvas.add_new_page()
             with io.BytesIO() as stream:
                 fig.savefig(stream, format="png")
                 stream.seek(0)
-                canvas.add_image(stream, location=(-4, None), dimensions=(28, 12))
+                canvas.add_image(stream, dimensions=(16, 12))
+        canvas.add_text("", font_size=20)
 
         if notes is not None:
             canvas.add_text(text="Notes:", font_size=14)
