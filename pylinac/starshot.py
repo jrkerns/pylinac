@@ -831,7 +831,6 @@ class Starshot(ResultsDataMixin[StarshotResults], QuaacMixin):
             self.save_analyzed_subimage(data, img)
             canvas.add_image(
                 data,
-                location=((21 - image_size) / 2 if has_reference else 4, None),
                 dimensions=(image_size, image_size * 0.75),
             )
 
