@@ -242,7 +242,7 @@ class PylinacCanvas:
         Usage
         -----
             add_image(image): for image floating at left margin, _current_height
-            add_image(image, dimensions=(5, 3)): for image floating at left margin, _current_height in 5x3 box
+            add_image(image, dimensions=(5, 3)): for image floating at centre, _current_height in 5x3 box
             add_image(image, location=(5, None)) for image offset at _current_height
             add_image(image,location=(5,10)) for image absolute position on page
         """
@@ -250,8 +250,9 @@ class PylinacCanvas:
         image = ImageReader(Image.open(image_data))
 
         # determine position
-        x = MARGIN.Left if location[0] is None else location[0] * cm
+        width = image.getSize()[0] if dimensions[0] is None else dimensions[0] * cm
         height = image.getSize()[1] if dimensions[1] is None else dimensions[1] * cm
+        x = (MARGIN.Left + MARGIN.Right - width) / 2 if location[0] is None else location[0] * cm
         if location[1] is None:
             y = self._current_height - height
             self._current_height = y
