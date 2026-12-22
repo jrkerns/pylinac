@@ -34,7 +34,7 @@ METADATA = {"Institution": "Home",
             "Study": "Not today",
             "Series": "Far too many"}
 NOTES = ["This is a test PDF", "For testing puposes only"]
-DELETE = False                                       # whether to delete the temp files or not. Useful for inspecting
+DELETE = True                                       # whether to delete the temp files or not. Useful for inspecting
 
 
 class TestPDF(unittest.TestCase):
@@ -118,7 +118,7 @@ class TestPDF(unittest.TestCase):
                 canvas.add_image(stream)
             # add two images side by side
             height = canvas.current_height
-            canvas.add_image(stream, dimensions=(5, 3))
+            canvas.add_image(stream, location=(1.24, None), dimensions=(5, 3))
             canvas.current_height = height
             canvas.add_image(stream, location=(10, None), dimensions=(5, 3))
             canvas.finish()
