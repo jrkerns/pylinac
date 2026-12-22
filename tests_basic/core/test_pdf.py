@@ -256,3 +256,27 @@ class TestPDF(unittest.TestCase):
                              tissue_correction=1.0)
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             tg.publish_pdf(tf, metadata=METADATA, notes=NOTES)
+
+    def test_tg51_electron_legacy(self):
+        # a publish_pdf test already exists in test_tg51 but we include one here to have all pdf tests in one place
+        tg = tg51.TG51ElectronLegacy(unit="Truebeam",
+                                     chamber=tg51.IonChambers.PTW_30013,
+                                     temp=22.1,
+                                     press=101.3,
+                                     n_dw=5.443,
+                                     p_elec=1,
+                                     energy=6,
+                                     k_ecal=1.0,
+                                     clinical_pdd=99.4,
+                                     m_gradient=1.0,
+                                     cone="10x10",
+                                     i_50=3.0,
+                                     voltage_reference=-300,
+                                     voltage_reduced=-150,
+                                     m_reference=(25.65, 25.66, 25.65),
+                                     m_opposite=(25.64, 25.65, 25.65),
+                                     m_reduced=(25.64, 25.63, 25.63),
+                                     mu=200,
+                                     tissue_correction=1.0)
+        with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
+            tg.publish_pdf(tf, metadata=METADATA, notes=NOTES)
