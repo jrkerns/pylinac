@@ -1582,11 +1582,11 @@ class PicketFence(ResultsDataMixin[PFResult], QuaacMixin):
 
         data = io.BytesIO()
         self.save_analyzed_image(data, leaf_error_subplot=True)
-        canvas.add_image(data, location=(2, None), dimensions=(15, 15))
+        canvas.add_image(data, dimensions=(15, 15))
 
         hist = io.BytesIO()
         self.save_histogram(hist, bins)
-        canvas.add_image(hist, location=(3, None), dimensions=(15, 15))
+        canvas.add_image(hist, dimensions=(15, 15))
         if notes is not None:
             canvas.add_text(text="Notes:", font_size=14)
             canvas.add_text(text=notes)
