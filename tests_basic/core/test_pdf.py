@@ -26,6 +26,7 @@ from pylinac import (
     WinstonLutz,
     TomoCheese,
     tg51,
+    trs398
 )
 
 CUSTOM_LOGO = Path(__file__).parent / "rm-logo.png"  # stuffcicles
@@ -302,3 +303,27 @@ class TestPDF(unittest.TestCase):
                                      tissue_correction=1.0)
         with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
             tg.publish_pdf(tf, metadata=METADATA, notes=NOTES)
+
+    def test_trs398_photon(self):
+        # a publish_pdf test already exists in test_trs398 but we include one here to have all pdf tests in one place
+        tg = trs398.TRS398Photon(unit="Truebeam",
+                                 fff=False,
+                                 chamber="30013",
+                                 setup="SSD",
+                                 temp=22.1,
+                                 press=101.3,
+                                 n_dw=5.443,
+                                 k_elec=1,
+                                 tpr2010=0.74,
+                                 clinical_pdd_zref=66.5,
+                                 energy=6,
+                                 voltage_reference=-300,
+                                 voltage_reduced=-150,
+                                 m_reference=(25.65, 25.66, 25.65),
+                                 m_opposite=(25.64, 25.65, 25.65),
+                                 m_reduced=(25.64, 25.63, 25.63),
+                                 mu=200,
+                                 tissue_correction=1.0)
+        with tempfile.NamedTemporaryFile(delete=DELETE) as tf:
+            tg.publish_pdf(tf, metadata=METADATA, notes=NOTES)
+
