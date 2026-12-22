@@ -2050,7 +2050,7 @@ class Dynalog(LogBase):
         prev_height = canvas.current_height
         data = BytesIO()
         self.save_subimage(data, "actual", fontsize=20)
-        canvas.add_image(data, dimensions=(9, 9))
+        canvas.add_image(data, location=(1.24, None), dimensions=(9, 9))
 
         canvas.current_height = prev_height
         data = BytesIO()
@@ -2060,7 +2060,7 @@ class Dynalog(LogBase):
         prev_height = canvas.current_height
         data = BytesIO()
         self.save_subimage(data, "gamma", fontsize=20)
-        canvas.add_image(data, dimensions=(9, 9))
+        canvas.add_image(data, location=(1.24, None), dimensions=(9, 9))
 
         canvas.current_height = prev_height
         data = BytesIO()
@@ -2069,11 +2069,12 @@ class Dynalog(LogBase):
 
         data = BytesIO()
         self.save_subgraph(data, Graph.HISTOGRAM, fontsize=20, labelsize=12)
-        canvas.add_image(data, location=(4, None), dimensions=(12, 12))
+        canvas.add_image(data, dimensions=(12, 12))
 
         data = BytesIO()
         self.save_subgraph(data, Graph.RMS, fontsize=20, labelsize=12)
-        canvas.add_image(data, location=(4, None), dimensions=(12, 12))
+        canvas.add_image(data, dimensions=(12, 12))
+        canvas.add_text("", font_size=20)
 
         if notes is not None:
             canvas.add_text(text="Notes:", font_size=14)
@@ -2715,7 +2716,7 @@ class TrajectoryLog(LogBase):
         prev_height = canvas.current_height
         data = BytesIO()
         self.save_subimage(data, Fluence.ACTUAL, fontsize=20)
-        canvas.add_image(data, dimensions=(9, 9))
+        canvas.add_image(data, location=(1.24, None), dimensions=(9, 9))
 
         canvas.current_height = prev_height
         data = BytesIO()
@@ -2725,7 +2726,7 @@ class TrajectoryLog(LogBase):
         prev_height = canvas.current_height
         data = BytesIO()
         self.save_subimage(data, Fluence.GAMMA, fontsize=20)
-        canvas.add_image(data, dimensions=(9, 9))
+        canvas.add_image(data, location=(1.24, None), dimensions=(9, 9))
 
         canvas.current_height = prev_height
         data = BytesIO()
@@ -2734,11 +2735,12 @@ class TrajectoryLog(LogBase):
 
         data = BytesIO()
         self.save_subgraph(data, Graph.HISTOGRAM, fontsize=20, labelsize=12)
-        canvas.add_image(data, location=(4, None), dimensions=(12, 12))
+        canvas.add_image(data, dimensions=(12, 12))
 
         data = BytesIO()
         self.save_subgraph(data, Graph.RMS, fontsize=20, labelsize=12)
-        canvas.add_image(data, location=(4, None), dimensions=(12, 12))
+        canvas.add_image(data, dimensions=(12, 12))
+        canvas.add_text("", font_size=20)
 
         if notes is not None:
             canvas.add_text(font_size=14, text="Notes:")
