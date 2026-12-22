@@ -1120,7 +1120,7 @@ class ImagePhantomBase(ResultsDataMixin[PlanarResult], QuaacMixin):
             canvas.add_image(data, dimensions=(19, 19))
 
         if notes is not None:
-            canvas.add_text(text="Notes:", font_size=12)
+            canvas.add_text(text="Notes:", font_size=14)
             canvas.add_text(text=notes)
         canvas.finish()
 
@@ -1829,7 +1829,7 @@ class StandardImagingFC2(ImagePhantomBase):
 
         data = io.BytesIO()
         self.save_analyzed_image(data)
-        canvas.add_image(data, dimensions=(19, 19))
+        canvas.add_image(data, dimensions=(19, 16))
 
         if notes is not None:
             canvas.add_text(text="Notes:", font_size=14)
