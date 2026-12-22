@@ -129,7 +129,7 @@ class PylinacCanvas:
 
         # draw title last centred between logo and metadata
         self.canvas.setFont("Helvetica", 24)
-        title_text = textwrap.wrap(self._title, width=17)
+        title_text = textwrap.wrap(self._title, width=17) if self._title is str else self._title
         title_height = len(title_text) * (24 + 12) - 12    # height is number of lines + spacing between lines
         header_height = MARGIN.Top - self._current_height
         title_top = MARGIN.Top - (header_height - title_height) / 2 if header_height > title_height else MARGIN.Top
