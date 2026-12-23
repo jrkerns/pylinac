@@ -1152,40 +1152,32 @@ class FieldAnalysis(ResultsDataMixin[FieldResult], QuaacMixin):
             filename,
             page_title="Field Analysis",
             metadata=metadata,
-            metadata_location=(2, 5),
             logo=logo,
         )
         # draw result text
         text = self.results(as_str=False)
-        number_of_lines = len(text)
-        i = 0
-        while i < number_of_lines:
-            if i > number_of_lines - 1:
-                i = number_of_lines - 1
-            canvas.add_text(text=text[i : i + 50], location=(2, 25.5), font_size=10)
-            canvas.add_new_page()
-            i = i + 50
+        canvas.add_text(text=text)
 
         # draw vertical profile
         stream = io.BytesIO()
         self._save_plot(self._plot_vert, stream)
-        canvas.add_image(stream, location=(-4, 13), dimensions=(28, 12))
+        canvas.add_image(stream, dimensions=(16, 12))
 
         # draw horizontal profile
         stream = io.BytesIO()
         self._save_plot(self._plot_horiz, stream)
-        canvas.add_image(stream, location=(-4, 1), dimensions=(28, 12))
+        canvas.add_image(stream, dimensions=(16, 12))
 
         # draw image on last page if it's an EPID image. Skip if a device as there's no image
         if not hasattr(self, "device"):
-            canvas.add_new_page()
             stream = io.BytesIO()
             self._save_plot(self._plot_image, stream, title="Image")
-            canvas.add_image(stream, location=(1, 2), dimensions=(18, 20))
+            canvas.add_image(stream, dimensions=(16, 12))
+        canvas.add_text("", font_size=20)
 
         if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 5.5), font_size=14)
-            canvas.add_text(text=notes, location=(1, 5))
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
         canvas.finish()
 
         if open_file:

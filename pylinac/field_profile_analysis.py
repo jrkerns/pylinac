@@ -406,7 +406,6 @@ class FieldProfileAnalysis(ResultsDataMixin[FieldProfileResult]):
             filename,
             page_title="Field Analysis",
             metadata=metadata,
-            metadata_location=(2, 5),
             logo=logo,
         )
         # draw result text
@@ -416,37 +415,28 @@ class FieldProfileAnalysis(ResultsDataMixin[FieldProfileResult]):
         # drop values; that's too much info
         data["x_metrics"].pop("values")
         data["y_metrics"].pop("values")
-        offset = 0
         for i, (key, value) in enumerate(data.items()):
             if isinstance(value, str):
                 canvas.add_text(
-                    text=f"{key}: {value}", location=(1, 25 - offset), font_size=12
-                )
-                offset += 0.75
+                    text=f"{key}: {value}")
             elif isinstance(value, dict):
-                canvas.add_text(text=f"{key}:", location=(1, 25 - offset), font_size=12)
-                offset += 0.75
+                canvas.add_text(text=f"{key}:")
                 for j, (subkey, subvalue) in enumerate(value.items()):
-                    canvas.add_text(
-                        text=f"{subkey}: {subvalue:.3f}",
-                        location=(2, 25 - offset),
-                        font_size=12,
-                    )
-                    offset += 0.75
+                    canvas.add_text(text=f"{subkey}: {subvalue:.3f}", location=(2, None))
 
         # generate figures
         plot_kwargs = plot_kwargs or {}
         figs = self.plot_analyzed_images(show=False, **plot_kwargs)
         for fig in figs[::-1]:
-            canvas.add_new_page()
             with io.BytesIO() as stream:
                 fig.savefig(stream, format="png")
                 stream.seek(0)
-                canvas.add_image(stream, location=(-4, 13), dimensions=(28, 12))
+                canvas.add_image(stream, dimensions=(16, 12))
+        canvas.add_text("", font_size=20)
 
         if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 5.5), font_size=14)
-            canvas.add_text(text=notes, location=(1, 5))
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
         canvas.finish()
 
         if open_file:

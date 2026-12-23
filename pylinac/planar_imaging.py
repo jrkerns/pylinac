@@ -1101,35 +1101,29 @@ class ImagePhantomBase(ResultsDataMixin[PlanarResult], QuaacMixin):
 
         # write the text/numerical values
         text = self.results(as_list=True)
-        canvas.add_text(text=text, location=(1.5, 25), font_size=14)
-        if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 5.5), font_size=12)
-            canvas.add_text(text=notes, location=(1, 5))
-
+        canvas.add_text(text=text)
         # plot the image
         data = io.BytesIO()
         self.save_analyzed_image(
             data, image=True, low_contrast=False, high_contrast=False
         )
-        canvas.add_image(data, location=(1, 3.5), dimensions=(19, 19))
+        canvas.add_image(data, dimensions=(19, 19))
         # plot the high contrast
         if self.high_contrast_rois:
-            canvas.add_new_page()
             data = io.BytesIO()
-            self.save_analyzed_image(
-                data, image=False, low_contrast=False, high_contrast=True
-            )
-            canvas.add_image(data, location=(1, 7), dimensions=(19, 19))
+            self.save_analyzed_image(data, image=False, low_contrast=False, high_contrast=True)
+            canvas.add_image(data, dimensions=(19, 19))
         # plot the low contrast
         if self.low_contrast_rois:
-            canvas.add_new_page()
             data = io.BytesIO()
-            self.save_analyzed_image(
-                data, image=False, low_contrast=True, high_contrast=False
-            )
-            canvas.add_image(data, location=(1, 7), dimensions=(19, 19))
+            self.save_analyzed_image(data, image=False, low_contrast=True, high_contrast=False)
+            canvas.add_image(data, dimensions=(19, 19))
 
+        if notes is not None:
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
         canvas.finish()
+
         if open_file:
             webbrowser.open(filename)
 
@@ -1831,14 +1825,15 @@ class StandardImagingFC2(ImagePhantomBase):
 
         # write the text/numerical values
         text = self.results(as_list=True)
-        canvas.add_text(text=text, location=(1.5, 25), font_size=14)
-        if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 5.5), font_size=12)
-            canvas.add_text(text=notes, location=(1, 5))
+        canvas.add_text(text=text)
 
         data = io.BytesIO()
         self.save_analyzed_image(data)
-        canvas.add_image(data, location=(1, 3.5), dimensions=(19, 19))
+        canvas.add_image(data, dimensions=(19, 16))
+
+        if notes is not None:
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
 
         canvas.finish()
         if open_file:
@@ -5141,19 +5136,19 @@ class ACRDigitalMammography(ImagePhantomBase):
 
         # write the text/numerical values
         text = self.results(as_list=True)
-        canvas.add_text(text=text, location=(1.5, 25), font_size=14)
-        if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 5.5), font_size=12)
-            canvas.add_text(text=notes, location=(1, 5))
+        canvas.add_text(text=text)
 
         fig_data_iter = self.save_analyzed_image(to_stream=True)
         # Get first figure (special positioning)
         first_name, first_stream = next(fig_data_iter)
-        canvas.add_image(first_stream, location=(1, 3.5), dimensions=(19, 19))
+        canvas.add_image(first_stream, dimensions=(19, 19))
         # Process remaining figures
         for name, stream in fig_data_iter:
-            canvas.add_new_page()
-            canvas.add_image(stream, location=(1, 7), dimensions=(19, 19))
+            canvas.add_image(stream, dimensions=(19, 19))
+
+        if notes is not None:
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
 
         canvas.finish()
         if open_file:

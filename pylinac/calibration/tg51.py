@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from enum import Enum
 from typing import cast
+from pathlib import Path
 
 import argue
 import numpy as np
@@ -1347,6 +1348,7 @@ class TG51Photon(TG51Base):
         notes: list | None = None,
         open_file: bool = False,
         metadata: dict | None = None,
+        logo: Path | str | None = None,
     ):
         """Publish (print) a PDF containing the analysis and quantitative results.
 
@@ -1362,6 +1364,13 @@ class TG51Photon(TG51Base):
         metadata : dict
             Any data that should be appended to every page of the report. This differs from notes in that
             metadata is at the top of every page while notes is at the bottom of the report.
+            E.g. passing {'Author': 'James', 'Unit': 'TrueBeam'} would result in text in the PDF like:
+            --------------
+            Author: James
+            Unit: TrueBeam
+            --------------
+        logo: Path, str
+            A custom logo to use in the PDF report. If nothing is passed, the default pylinac logo is used.
         """
         was_adjusted = "Yes" if self.output_was_adjusted else "No"
         title = [
@@ -1369,7 +1378,7 @@ class TG51Photon(TG51Base):
             f"{self.unit} - {self.energy} MV{' FFF' if self.fff else ''}",
         ]
 
-        canvas = PylinacCanvas(filename, page_title=title, metadata=metadata)
+        canvas = PylinacCanvas(filename, page_title=title, metadata=metadata, logo=logo)
         text = [
             "Site Data:",
             f"Institution: {self.institution}",
@@ -1424,10 +1433,11 @@ class TG51Photon(TG51Base):
             text.append(
                 f"Adjusted Dose/MU @ dmax (cGy): {self.dose_mu_dmax_adjusted:2.3f}"
             )
-        canvas.add_text(text=text, location=(2, 25.5), font_size=12)
+        canvas.add_text(text=text)
+        canvas.add_text("", font_size=20)
         if notes is not None:
-            canvas.add_text(text="Notes:", location=(12, 6.5), font_size=14)
-            canvas.add_text(text=notes, location=(12, 6))
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
 
         canvas.finish()
 
@@ -1606,6 +1616,7 @@ class TG51ElectronLegacy(TG51Base):
         notes: list | None = None,
         open_file: bool = False,
         metadata: dict | None = None,
+        logo: Path | str | None = None,
     ):
         """Publish (print) a PDF containing the analysis and quantitative results.
 
@@ -1621,11 +1632,18 @@ class TG51ElectronLegacy(TG51Base):
         metadata : dict
             Any data that should be appended to every page of the report. This differs from notes in that
             metadata is at the top of every page while notes is at the bottom of the report.
+            E.g. passing {'Author': 'James', 'Unit': 'TrueBeam'} would result in text in the PDF like:
+            --------------
+            Author: James
+            Unit: TrueBeam
+            --------------
+        logo: Path, str
+            A custom logo to use in the PDF report. If nothing is passed, the default pylinac logo is used.
         """
         was_adjusted = "Yes" if self.output_was_adjusted else "No"
         title = ["TG-51 Electron Report (Legacy)", f"{self.unit} - {self.energy} MeV"]
 
-        canvas = PylinacCanvas(filename, page_title=title, metadata=metadata)
+        canvas = PylinacCanvas(filename, page_title=title, metadata=metadata, logo=logo)
         text = [
             "Site Data:",
             f"Institution: {self.institution}",
@@ -1683,10 +1701,11 @@ class TG51ElectronLegacy(TG51Base):
             text.append(
                 f"Adjusted Dose/MU @ dmax (cGy): {self.dose_mu_dmax_adjusted:2.3f}"
             )
-        canvas.add_text(text=text, location=(2, 25.5), font_size=11)
+        canvas.add_text(text=text)
+        canvas.add_text("", font_size=20)
         if notes is not None:
-            canvas.add_text(text="Notes:", location=(12, 6.5), font_size=14)
-            canvas.add_text(text=notes, location=(12, 6))
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
 
         canvas.finish()
 
@@ -1848,6 +1867,7 @@ class TG51ElectronModern(TG51Base):
         notes: list | None = None,
         open_file: bool = False,
         metadata: dict | None = None,
+        logo: Path | str | None = None,
     ):
         """Publish (print) a PDF containing the analysis and quantitative results.
 
@@ -1863,11 +1883,18 @@ class TG51ElectronModern(TG51Base):
         metadata : dict
             Any data that should be appended to every page of the report. This differs from notes in that
             metadata is at the top of every page while notes is at the bottom of the report.
+            E.g. passing {'Author': 'James', 'Unit': 'TrueBeam'} would result in text in the PDF like:
+            --------------
+            Author: James
+            Unit: TrueBeam
+            --------------
+        logo: Path, str
+            A custom logo to use in the PDF report. If nothing is passed, the default pylinac logo is used.
         """
         was_adjusted = "Yes" if self.output_was_adjusted else "No"
         title = ["TG-51 Electron Report (Modern)", f"{self.unit} - {self.energy} MeV"]
 
-        canvas = PylinacCanvas(filename, page_title=title, metadata=metadata)
+        canvas = PylinacCanvas(filename, page_title=title, metadata=metadata, logo=logo)
         text = [
             "Site Data:",
             f"Institution: {self.institution}",
@@ -1923,10 +1950,11 @@ class TG51ElectronModern(TG51Base):
             text.append(
                 f"Adjusted Dose/MU @ dmax (cGy): {self.dose_mu_dmax_adjusted:2.3f}"
             )
-        canvas.add_text(text=text, location=(2, 25.5), font_size=11)
+        canvas.add_text(text=text)
+        canvas.add_text("", font_size=20)
         if notes is not None:
-            canvas.add_text(text="Notes:", location=(12, 6.5), font_size=14)
-            canvas.add_text(text=notes, location=(12, 6))
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
 
         canvas.finish()
 

@@ -2298,6 +2298,7 @@ class CatPhanBase(ResultsDataMixin[CatphanResult], QuaacMixin):
         """
         self.plot_analyzed_image(show=False)
         plt.savefig(filename, **kwargs)
+        plt.close()
 
     def plot_analyzed_subimage(
         self,
@@ -2696,18 +2697,17 @@ class CatPhanBase(ResultsDataMixin[CatphanResult], QuaacMixin):
         canvas = pdf.PylinacCanvas(
             filename, page_title=analysis_title, metadata=metadata, logo=logo
         )
-        if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 4.5), font_size=14)
-            canvas.add_text(text=notes, location=(1, 4))
-
         for page, ((img1, img2), text) in enumerate(zip(imgs, texts)):
-            for img, offset in zip((img1, img2), (12, 2)):
+            canvas.add_text(text=text)
+            for img in [img1, img2]:
                 if img is not None:
                     data = io.BytesIO()
                     self.save_analyzed_subimage(data, img)
-                    canvas.add_image(data, location=(4, offset), dimensions=(15, 10))
-            canvas.add_text(text=text, location=(1.5, 23))
-            canvas.add_new_page()
+                    canvas.add_image(data, dimensions=(15, 10))
+            canvas.add_text("", font_size=20)
+        if notes is not None:
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
         canvas.finish()
 
     def _zip_images(self) -> None:
@@ -2947,7 +2947,7 @@ class CatPhanBase(ResultsDataMixin[CatphanResult], QuaacMixin):
             f"HU Linearity tolerance: {self.ctp404.hu_tolerance}",
             "HU Linearity ROIs:",
             # wrap so it doesn't fall off the page in PDFs
-            *textwrap.wrap(self.ctp404.roi_vals_as_str, width=50),
+            *textwrap.wrap(self.ctp404.roi_vals_as_str, width=70),
             f"HU Passed?: {self.ctp404.passed_hu}",
             f"Low contrast visibility: {self.ctp404.lcv:2.2f}",
             f"Geometric Line Average (mm): {self.ctp404.avg_line_length:2.2f}",

@@ -1204,24 +1204,14 @@ class GEHeliosCTDaily(CatPhanBase, ResultsDataMixin[GEHeliosResult]):
         analysis_title = f"{self._model} Analysis"
         analysis_images = self.save_images(to_stream=True)
 
-        canvas = pdf.PylinacCanvas(
-            filename, page_title=analysis_title, metadata=metadata, logo=logo
-        )
-        if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 4.5), font_size=14)
-            canvas.add_text(text=notes, location=(1, 4))
-
-        shortened_texts = [
-            textwrap.wrap(r, width=110) for r in self.results(as_str=False)
-        ]
-        idx = 0
-        for wrapped_lines in shortened_texts:
-            for text in wrapped_lines:
-                canvas.add_text(text=text, location=(2.5, 24 - idx * 0.5))
-                idx += 1
+        canvas = pdf.PylinacCanvas(filename, page_title=analysis_title, metadata=metadata, logo=logo)
+        shortened_texts = [line for r in self.results(as_str=False) for line in textwrap.wrap(r, width=110)]
+        canvas.add_text(text=shortened_texts)
         for page, img in enumerate(analysis_images):
-            canvas.add_new_page()
-            canvas.add_image(img, location=(1, 5), dimensions=(18, 18))
+            canvas.add_image(img, dimensions=(16, 12))
+        if notes is not None:
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
         canvas.finish()
 
         if open_file:

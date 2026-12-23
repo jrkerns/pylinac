@@ -2838,14 +2838,11 @@ class WinstonLutz(ResultsDataMixin[WinstonLutzResult], QuaacMixin):
             filename, page_title=title, metadata=metadata, logo=logo
         )
         text = self.results(as_list=True)
-        canvas.add_text(text=text, location=(7, 25.5))
+        canvas.add_text(text)
         # draw summary image on 1st page
         data = io.BytesIO()
         self.save_summary(data, fig_size=(8, 8))
-        canvas.add_image(image_data=data, location=(2, 3), dimensions=(16, 16))
-        if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 4.5), font_size=14)
-            canvas.add_text(text=notes, location=(1, 4))
+        canvas.add_image(image_data=data, dimensions=(16, 16))
         # add more pages showing individual axis images
         for ax in (
             Axis.GANTRY,
@@ -2858,8 +2855,11 @@ class WinstonLutz(ResultsDataMixin[WinstonLutzResult], QuaacMixin):
                 canvas.add_new_page()
                 data = io.BytesIO()
                 self.save_images(data, axis=ax)
-                canvas.add_image(data, location=(2, 7), dimensions=(18, 18))
+                canvas.add_image(data, dimensions=(18, 18))
 
+        if notes is not None:
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
         canvas.finish()
 
         if open_file:

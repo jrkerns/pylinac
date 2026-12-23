@@ -683,21 +683,7 @@ class VMATBase(ABC, ResultsDataMixin[VMATResult], QuaacMixin):
             metadata=metadata,
             logo=logo,
         )
-        for y, x, width, img in zip(
-            (9, 9, -2),
-            (1, 11, 3),
-            (9, 9, 14),
-            (ImageType.OPEN, ImageType.DMLC, ImageType.PROFILE),
-        ):
-            data = BytesIO()
-            self._save_analyzed_subimage(data, subimage=img, show_text=True)
-            canvas.add_image(data, location=(x, y), dimensions=(width, 18))
-            # canvas.add_text(text=f"{img} Image", location=(x + 2, y + 10), font_size=18)
-        canvas.add_text(text="Open Image", location=(4, 22), font_size=18)
-        canvas.add_text(text=f"{self.open_image.base_path}", location=(4, 21.5))
-        canvas.add_text(text="DMLC Image", location=(14, 22), font_size=18)
-        canvas.add_text(text=f"{self.dmlc_image.base_path}", location=(14, 21.5))
-        canvas.add_text(text="Median profiles", location=(8, 12), font_size=18)
+        # add results
         text = [
             f"{self._result_header} VMAT results:",
             f"Source-to-Image Distance (mm): {self.open_image.sid:2.0f}",
@@ -707,10 +693,38 @@ class VMATBase(ABC, ResultsDataMixin[VMATResult], QuaacMixin):
         ]
         if hasattr(self, "rotation_offset_deg"):
             text.append(f"Rotation offset (deg): {self.rotation_offset_deg:2.2f}")
-        canvas.add_text(text=text, location=(10, 25.5))
+        canvas.add_text(text=text)
+        canvas.add_text("", font_size=20)
+
+        # add image headings
+        prev_height = canvas.current_height
+        canvas.add_text(text="Open Image", location=(4, None), font_size=16)
+        canvas.add_text(text=f"{self.open_image.base_path}", location=(4, None))
+        canvas.current_height = prev_height
+        canvas.add_text(text="DMLC Image", location=(13, None), font_size=16)
+        canvas.add_text(text=f"{self.dmlc_image.base_path}", location=(13, None))
+
+        # add images
+        prev_height = canvas.current_height
+        data = BytesIO()
+        self._save_analyzed_subimage(data, subimage=ImageType.OPEN, show_text=True)
+        canvas.add_image(data, location=(1.25, None), dimensions=(9, 6.75))
+
+        canvas.current_height = prev_height
+        data = BytesIO()
+        self._save_analyzed_subimage(data, subimage=ImageType.DMLC, show_text=True)
+        canvas.add_image(data, location=(11, None), dimensions=(9, 6.75))
+
+        # add profile
+        data = BytesIO()
+        self._save_analyzed_subimage(data, subimage=ImageType.PROFILE, show_text=True)
+        canvas.add_image(data, dimensions=(16, 12))
+        canvas.add_text(text="Median profiles", location=(9, None), font_size=16)
+
+        # add notes
         if notes is not None:
-            canvas.add_text(text="Notes:", location=(1, 5.5), font_size=14)
-            canvas.add_text(text=notes, location=(1, 5))
+            canvas.add_text(text="Notes:", font_size=14)
+            canvas.add_text(text=notes)
 
         canvas.finish()
 

@@ -43,6 +43,7 @@ from .planar_imaging import (
     StandardImagingFC2,
     StandardImagingQC3,
     StandardImagingQCkV,
+    ACRDigitalMammography
 )
 from .quart import HypersightQuartDVT, QuartDVT
 from .starshot import Starshot
