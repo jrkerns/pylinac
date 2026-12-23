@@ -36,7 +36,7 @@ METADATA = {"Institution": "Home",
             "Study": "Not today",
             "Series": "Far too many"}
 NOTES = ["This is a test PDF", "For testing puposes only"]
-DELETE = False                                       # whether to delete the temp files or not. Useful for inspecting
+DELETE = True                                       # whether to delete the temp files or not. Useful for inspecting
 
 
 class TestPDF(unittest.TestCase):
