@@ -302,7 +302,7 @@ Equation Definitions
 
 * Ktp (Temp/Pressure correction):
 
-  .. math:: \frac{273.2+T}{273.2+20} * \frac{101.33}{P}
+  .. math:: \frac{273.2+T}{273.2+20} * \frac{101.3}{P}
 
   .. danger::
 

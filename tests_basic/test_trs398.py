@@ -74,6 +74,14 @@ class TestFunctions(TestCase):
             trs398.k_tp(temp=temp, press=press, ref_temp=ref_temp), ktp, delta=0.001
         )
 
+    def test_k_tp_is_unity_at_reference_conditions(self):
+        self.assertAlmostEqual(trs398.k_tp(temp=20, press=101.3), 1, places=6)
+
+    def test_k_tp_reference_pressure(self):
+        self.assertAlmostEqual(
+            trs398.k_tp(temp=20, press=101.325, ref_press=101.325), 1, places=6
+        )
+
 
 class TRS398Base:
     temp = float
@@ -217,7 +225,7 @@ class ACB5_2011_6x(TRS398Photon, TestCase):
     clinical_pdd_zref = 66.8
     tissue_correction = 0.99
     dose_mu_zref = 0.677
-    dose_mu_zmax = 1.014
+    dose_mu_zmax = 1.013
 
     def test_zmax_adjusted(self):
         self.trs398.m_reference_adjusted = 24.65
@@ -321,5 +329,5 @@ class IMMC_TB_20E(TRS398Electron, TestCase):
     m_reduced = 19.437 * 0.99354
     i_50 = 8.22
     clinical_pdd_zref = 96.8
-    dose_mu_zref = 0.979
+    dose_mu_zref = 0.978
     dose_mu_zmax = 1.011
