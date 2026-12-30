@@ -572,7 +572,9 @@ z_ref = _tg51.d_ref
 r_50 = _tg51.r_50
 
 
-def k_tp(*, temp: float, press: float, ref_temp: float = 20) -> float:
+def k_tp(
+    *, temp: float, press: float, ref_temp: float = 20, ref_press: float = 101.3
+) -> float:
     """Calculate the temperature & pressure correction per TRS-398.
 
     .. note::
@@ -593,6 +595,9 @@ def k_tp(*, temp: float, press: float, ref_temp: float = 20) -> float:
         see :func:`~pylinac.calibration.tg51.mmHg2kPa` and :func:`~pylinac.calibration.tg51.mbar2kPa`.
     ref_temp: float
         The reference temperature. Default is 20°C.
+    ref_press: float
+        The reference pressure in kPa. Default is 101.3 kPa. Set this if the calibration certificate
+        of the chamber states another value.
     """
     warnings.warn(
         "In pylinac v3.29 the reference air temperature was changed from 22 to 20°C to match TRS-398 protocol. This changes k_tp values down by 0.7%.",
@@ -608,7 +613,7 @@ def k_tp(*, temp: float, press: float, ref_temp: float = 20) -> float:
         bounds=(MIN_PRESSURE, MAX_PRESSURE),
         message="Pressure {:2.2f} out of range. Did you use kPa? Consider using the utility functions mmHg2kPa() or mbar2kPa()",
     )
-    return ((273.2 + temp) / (273.2 + ref_temp)) * (101.33 / press)
+    return ((273.2 + temp) / (273.2 + ref_temp)) * (ref_press / press)
 
 
 def k_s(

@@ -10,6 +10,17 @@ Legend
 * :bdg-primary:`Refactor` denotes a code refactor; usually this means an efficiency boost or code cleanup.
 * :bdg-danger:`Change` denotes a change that may break existing code.
 
+v3.53.0
+-------
+
+TRS-398
+^^^^^^^
+
+* :bdg-warning:`Fixed` The reference pressure for ``k_tp`` is now 101.3 kPa, per TRS-398, instead of the TG-51 value
+  of 101.33 kPa. TRS-398 ``k_tp`` and absorbed dose values will be 0.03% lower.
+* :bdg-success:`Feature` A new parameter has been added to ``k_tp``: ``ref_press``, with a default of 101.3 kPa.
+  Pass ``ref_press=101.33`` to retain the old behavior.
+
 v3.51.0
 -------
 
